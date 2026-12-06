@@ -776,6 +776,10 @@ ${posts
   fs.writeFileSync(path.join(distDir, '_headers'), headers, 'utf8');
   fs.writeFileSync(path.join(publicDir, '_headers'), headers, 'utf8');
 
+  const robotsTxt = `User-agent: *\nAllow: /\n\nSitemap: ${SITE_CONFIG.url}/sitemap.xml\n`;
+  fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf8');
+  fs.writeFileSync(path.join(publicDir, 'robots.txt'), robotsTxt, 'utf8');
+
   console.log(`SEO generation complete: ${posts.length} blog posts, ${Object.keys(categoryMeta).length} category pages, ${trustPages.length} trust pages, ${sitemapUrls.length} sitemap URLs.`);
 };
 

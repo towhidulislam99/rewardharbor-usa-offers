@@ -56,7 +56,7 @@ export default async (req) => {
   // Send a personal, plain-text-style Welcome Email for higher Primary Inbox deliverability
   const senderEmail = process.env.BREVO_SENDER_EMAIL;
   if (senderEmail) {
-    const siteUrl = 'https://rewardharbor-usa-offers.netlify.app';
+    const siteUrl = process.env.URL || 'https://rewardharbor-usa-offers.netlify.app';
     const textContent = [
       'Hi there,',
       '',
