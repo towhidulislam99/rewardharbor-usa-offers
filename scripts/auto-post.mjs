@@ -157,7 +157,7 @@ Return ONLY valid JSON (no markdown fences) matching this exact schema:
 };
 
 const callGemini = async (prompt, apiKey) => {
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
   const res = await fetch(url, {
     method: 'POST',
