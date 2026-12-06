@@ -32,8 +32,16 @@ const loadPosts = () => {
   if (!fs.existsSync(postsDir)) return [];
   const files = fs.readdirSync(postsDir).filter((f) => f.endsWith('.json'));
   return files
-    .map((file) => JSON.parse(fs.readFileSync(path.join(postsDir, file), 'utf8')))
-    .sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)));
+    .map((file) => {
+      const fullPath = path.join(postsDir, file);
+      const stat = fs.statSync(fullPath);
+      const data = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+      return { ...data, _mtimeMs: stat.mtimeMs };
+    })
+    .sort((a, b) => {
+      const dateCmp = String(b.updatedAt || b.publishedAt).localeCompare(String(a.updatedAt || a.publishedAt));
+      return dateCmp !== 0 ? dateCmp : b._mtimeMs - a._mtimeMs;
+    });
 };
 
 const adsterraScriptSnippet = () => `
@@ -236,51 +244,32 @@ const main = () => {
         .join('')}
     </div>`;
 
-  // 1. Build Premium Magazine /blog/index.html
+  // 1. Build Premium Horizontal Editorial Feed /blog/index.html
   const blogDir = path.join(distDir, 'blog');
   ensureDir(blogDir);
-  const [leadPost, ...otherPosts] = posts;
-  const featuredLeadHtml = leadPost
-    ? `
+  const renderHorizontalPostCard = (p, isLatest = false) => `
     <article class="blog-featured-card">
       <div class="blog-featured-media">
-        <img src="${esc(leadPost.heroImage || SITE_CONFIG.defaultOgImage)}" alt="${esc(leadPost.title)}" loading="eager" />
+        <img src="${esc(p.heroImage || SITE_CONFIG.defaultOgImage)}" alt="${esc(p.title)}" loading="${isLatest ? 'eager' : 'lazy'}" onerror="this.onerror=null;this.src='/assets/banner-images/Cash App $850.webp';" />
       </div>
       <div class="blog-featured-copy">
-        <span class="hub-tag">Featured Guide · ${esc(categoryMeta[leadPost.category]?.label || 'GUIDE')}</span>
-        <h2>${esc(leadPost.title)}</h2>
-        <p>${esc(leadPost.description)}</p>
+        <span class="hub-tag">${isLatest ? 'Latest Guide · ' : ''}${esc(categoryMeta[p.category]?.label || 'GUIDE')}</span>
+        <h2><a href="/blog/${esc(p.slug)}/">${esc(p.title)}</a></h2>
+        <p>${esc(p.description)}</p>
         <div class="blog-meta-line">
-          <span>Updated ${esc(leadPost.updatedAt || leadPost.publishedAt)}</span>
+          <span>Updated ${esc(p.updatedAt || p.publishedAt)}</span>
           <span>·</span>
-          <span>${esc(leadPost.readTime || '5 min read')}</span>
+          <span>${esc(p.readTime || '5 min read')}</span>
           <span>·</span>
           <span>USA Eligibility Focus</span>
         </div>
-        <a class="blog-read-link" href="/blog/${esc(leadPost.slug)}/">Read Full Breakdown <span>→</span></a>
+        <a class="blog-read-link" href="/blog/${esc(p.slug)}/">Read Full Breakdown <span>→</span></a>
       </div>
-    </article>`
-    : '';
+    </article>`;
 
-  const blogCardsHtml = (otherPosts.length ? otherPosts : posts)
-    .map(
-      (p) => `
-      <a class="blog-post-card" href="/blog/${esc(p.slug)}/">
-        <div class="blog-card-thumb">
-          <img src="${esc(p.heroImage || SITE_CONFIG.defaultOgImage)}" alt="${esc(p.title)}" loading="lazy" />
-        </div>
-        <div class="blog-card-body">
-          <span class="hub-tag">${esc(categoryMeta[p.category]?.label || 'GUIDE')} · ${esc(p.readTime || '4 min read')}</span>
-          <h3>${esc(p.title)}</h3>
-          <p>${esc(p.description)}</p>
-          <div class="blog-card-foot">
-            <span>Updated ${esc(p.updatedAt || p.publishedAt)}</span>
-            <span>Read guide →</span>
-          </div>
-        </div>
-      </a>`
-    )
-    .join('');
+  const [leadPost, ...otherPosts] = posts;
+  const featuredLeadHtml = leadPost ? renderHorizontalPostCard(leadPost, true) : '';
+  const blogFeedHtml = otherPosts.map((p) => renderHorizontalPostCard(p, false)).join('');
 
   const blogIndexHtml = renderPageShell({
     title: 'USA Reward Guides, Offer Reviews & Eligibility Tips | RewardHarbor',
@@ -313,7 +302,7 @@ const main = () => {
       ${catPillsHtml}
       ${featuredLeadHtml}
       ${renderAdSlot('top-banner', 'Adsterra top banner · 728×90', SITE_CONFIG.adsterra.topBanner)}
-      <div class="hub-grid">${blogCardsHtml}</div>
+      <div class="blog-feed-list">${blogFeedHtml}</div>
     `,
   });
   fs.writeFileSync(path.join(blogDir, 'index.html'), blogIndexHtml, 'utf8');
