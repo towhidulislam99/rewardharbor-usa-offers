@@ -8,7 +8,9 @@
       71,
       56
     ],
-    "status": "pending"
+    "status": "published",
+    "publishedAt": "2026-12-06",
+    "slug": "walmart-1000-gift-card-reward-program-usa"
   },
   {
     "keyword": "Visa $1,000 Gift Card Promotions in the USA: Eligibility & Steps",
@@ -19,7 +21,9 @@
       24800,
       24663
     ],
-    "status": "pending"
+    "status": "published",
+    "publishedAt": "2026-12-06",
+    "slug": "visa-1000-gift-card-promotions-usa"
   },
   {
     "keyword": "Is Unclaimed Money Search Free in the USA? State-by-State Guide",
@@ -581,6 +585,132 @@
       19
     ],
     "source": "auto-offer",
+    "status": "pending"
+  },
+  {
+    "keyword": "Target's Black Friday sale is here with deals on thousands of gifts: USA Guide & Eligible Alternatives (2026)",
+    "focusKeyword": "Target's Black Friday sale is here with deals on thousa",
+    "category": "gift-cards",
+    "featuredOfferIds": [
+      15,
+      18,
+      31,
+      34
+    ],
+    "source": "usa-trends-rss",
+    "status": "pending"
+  },
+  {
+    "keyword": "The best rewards credit cards of December 2026: USA Guide & Eligible Alternatives (2026)",
+    "focusKeyword": "The best rewards credit cards of December 2026",
+    "category": "gift-cards",
+    "featuredOfferIds": [
+      15,
+      18,
+      31,
+      34
+    ],
+    "source": "usa-trends-rss",
+    "status": "pending"
+  },
+  {
+    "keyword": "Mike Rogers' wife gives away $10 gift cards at Detroit gas station: USA Guide & Eligible Alternatives (2026)",
+    "focusKeyword": "Mike Rogers' wife gives away $10 gift cards at Detroit ",
+    "category": "cash",
+    "featuredOfferIds": [
+      16,
+      17,
+      21,
+      25
+    ],
+    "source": "usa-trends-rss",
+    "status": "pending"
+  },
+  {
+    "keyword": "Gold Card – Points & Rewards: USA Guide & Eligible Alternatives (2026)",
+    "focusKeyword": "Gold Card – Points & Rewards",
+    "category": "gift-cards",
+    "featuredOfferIds": [
+      15,
+      18,
+      31,
+      34
+    ],
+    "source": "usa-trends-rss",
+    "status": "pending"
+  },
+  {
+    "keyword": "Moonlit Brings Paid Surveys to 14 AI Apps and Agents: USA Guide & Eligible Alternatives (2026)",
+    "focusKeyword": "Moonlit Brings Paid Surveys to 14 AI Apps and Agents",
+    "category": "surveys",
+    "featuredOfferIds": [
+      70,
+      73,
+      95,
+      23329
+    ],
+    "source": "usa-trends-rss",
+    "status": "pending"
+  },
+  {
+    "keyword": "Are These Surveys for Money Apps Worth it?: USA Guide & Eligible Alternatives (2026)",
+    "focusKeyword": "Are These Surveys for Money Apps Worth it?",
+    "category": "surveys",
+    "featuredOfferIds": [
+      70,
+      73,
+      95,
+      23329
+    ],
+    "source": "usa-trends-rss",
+    "status": "pending"
+  },
+  {
+    "keyword": "Best paid online survey sites 2026: USA Guide & Eligible Alternatives (2026)",
+    "focusKeyword": "Best paid online survey sites 2026",
+    "category": "surveys",
+    "featuredOfferIds": [
+      70,
+      73,
+      95,
+      23329
+    ],
+    "source": "usa-trends-rss",
+    "status": "pending"
+  },
+  {
+    "keyword": "12 Highest Paying Online Survey Sites For 2026: USA Guide & Eligible Alternatives (2026)",
+    "focusKeyword": "12 Highest Paying Online Survey Sites For 2026",
+    "category": "surveys",
+    "featuredOfferIds": [
+      70,
+      73,
+      95,
+      23329
+    ],
+    "source": "usa-trends-rss",
+    "status": "pending"
+  },
+  {
+    "keyword": "Free samples with a side of serotonin: Welcome to the Costco feeding frenzy: USA Guide & Eligible Alternatives (2026)",
+    "focusKeyword": "Free samples with a side of serotonin: Welcome to the C",
+    "category": "samples",
+    "featuredOfferIds": [
+      58,
+      77
+    ],
+    "source": "usa-trends-rss",
+    "status": "pending"
+  },
+  {
+    "keyword": "Forget free samples: young South Koreans are paying top dollar for retail festivals: USA Guide & Eligible Alternatives (2026)",
+    "focusKeyword": "Forget free samples: young South Koreans are paying top",
+    "category": "samples",
+    "featuredOfferIds": [
+      58,
+      77
+    ],
+    "source": "usa-trends-rss",
     "status": "pending"
   }
 ]
