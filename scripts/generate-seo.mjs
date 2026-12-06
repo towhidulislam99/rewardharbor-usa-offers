@@ -208,6 +208,13 @@ const renderPageShell = ({ title, description, keywords, canonicalPath, ogImage,
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
     <link rel="stylesheet" href="${esc(cssHref)}" />
     <title>${esc(title)}</title>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HYFQGLXQZP"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-HYFQGLXQZP', { anonymize_ip: true });
+    </script>
     <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': schemaGraph })}</script>
   </head>
   <body>
@@ -428,6 +435,28 @@ const main = () => {
       });
     }
 
+    const relatedPosts = posts
+      .filter((p) => p.slug !== post.slug)
+      .sort((a, b) => (a.category === post.category ? -1 : 1) - (b.category === post.category ? -1 : 1))
+      .slice(0, 3);
+    const relatedPostsHtml = relatedPosts.length
+      ? `<section class="related-guides-box" aria-label="Related USA guides" style="margin-top:28px;">
+           <h2>Related USA Reward Guides</h2>
+           <div class="hub-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">
+             ${relatedPosts
+               .map(
+                 (rp) => `
+               <a class="hub-card" href="/blog/${esc(rp.slug)}/">
+                 <span class="hub-tag">${esc(categoryMeta[rp.category]?.label || 'GUIDE')}</span>
+                 <h3>${esc(rp.title)}</h3>
+                 <p>${esc(rp.readTime || '5 min read')} →</p>
+               </a>`
+               )
+               .join('')}
+           </div>
+         </section>`
+      : '';
+
     const postHtml = renderPageShell({
       title: `${post.title} | RewardHarbor`,
       description: post.description,
@@ -470,6 +499,7 @@ const main = () => {
                 : ''
             }
             ${faqsHtml}
+            ${relatedPostsHtml}
             <section class="top-offer-callout" aria-label="Get new USA offer alerts">
               <div class="top-offer-callout-head">
                 <strong>Get Weekly USA Gift Card &amp; Cash Offer Alerts</strong>
