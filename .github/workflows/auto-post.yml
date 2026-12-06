@@ -1,0 +1,56 @@
+name: AI Auto Post USA Guides
+
+on:
+  schedule:
+    # Runs daily at 14:00 UTC (8:00 AM US Central)
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+    inputs:
+      post_count:
+        description: 'Number of posts to generate'
+        required: false
+        default: '5'
+
+permissions:
+  contents: write
+
+jobs:
+  auto-post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch trending USA topics and sync custom offers
+        run: |
+          node scripts/sync-offers.mjs
+          node scripts/fetch-trends.mjs
+
+      - name: Generate AI posts and rebuild SEO pages
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          POST_COUNT: ${{ github.event.inputs.post_count || '5' }}
+        run: node scripts/auto-post.mjs
+
+      - name: Commit and push new posts
+        run: |
+          git config user.name "rewardharbor-bot"
+          git config user.email "bot@rewardharbor.local"
+          git add content/ src/data/custom-offers.js public/sitemap.xml public/rss.xml public/_redirects public/_headers
+          if git diff --staged --quiet; then
+            echo "No new posts to commit."
+          else
+            git commit -m "chore(blog): auto-publish USA reward guides"
+            git push
+          fi
