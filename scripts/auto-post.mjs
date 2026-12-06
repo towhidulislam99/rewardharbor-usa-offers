@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { SITE_CONFIG } from '../src/config/site.js';
@@ -240,6 +241,62 @@ const generateArticleContent = async (topic, matchedOffers) => {
   throw new Error('Missing API key: set GEMINI_API_KEY or OPENAI_API_KEY (or pass --dry-run to test).');
 };
 
+const generateImageBase64 = async (imagePrompt, apiKey) => {
+  if (!apiKey || !imagePrompt) return null;
+  try {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${encodeURIComponent(apiKey)}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        instances: [{ prompt: imagePrompt }],
+        parameters: { sampleCount: 1, aspectRatio: '16:9' },
+      }),
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const b64 = data.predictions?.[0]?.bytesBase64Encoded;
+    return b64 ? { base64: b64, mimeType: data.predictions?.[0]?.mimeType || 'image/png' } : null;
+  } catch {
+    return null;
+  }
+};
+
+const uploadWebpToCloudinary = async (imageObj, publicId) => {
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
+  const apiKey = process.env.CLOUDINARY_API_KEY;
+  const apiSecret = process.env.CLOUDINARY_API_SECRET;
+  if (!cloudName || !apiKey || !apiSecret || !imageObj?.base64) return null;
+
+  const timestamp = Math.floor(Date.now() / 1000);
+  const folder = 'rewardharbor';
+  const format = 'webp';
+  const transformation = 'c_limit,w_1200,q_auto:good';
+  const paramsToSign = `folder=${folder}&format=${format}&public_id=${publicId}&timestamp=${timestamp}&transformation=${transformation}${apiSecret}`;
+  const signature = crypto.createHash('sha1').update(paramsToSign).digest('hex');
+
+  const form = new FormData();
+  form.append('file', `data:${imageObj.mimeType};base64,${imageObj.base64}`);
+  form.append('api_key', apiKey);
+  form.append('timestamp', String(timestamp));
+  form.append('signature', signature);
+  form.append('folder', folder);
+  form.append('public_id', publicId);
+  form.append('format', format);
+  form.append('transformation', transformation);
+
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/upload`, {
+    method: 'POST',
+    body: form,
+  });
+  if (!res.ok) {
+    console.warn(`Cloudinary upload skipped (${res.status}): ${await res.text()}`);
+    return null;
+  }
+  const data = await res.json();
+  return data.secure_url || null;
+};
+
 const pingIndexNow = async (newUrls) => {
   const key = process.env.INDEXNOW_KEY;
   if (!key || !newUrls.length) return;
@@ -307,9 +364,19 @@ const main = async () => {
       continue;
     }
 
-    const heroImage =
+    let heroImage =
       fallbackOffers.find((o) => o.image)?.image ||
       SITE_CONFIG.defaultOgImage;
+
+    if (!dryRun && process.env.CLOUDINARY_CLOUD_NAME && process.env.GEMINI_API_KEY) {
+      const imgPrompt = generated.imagePrompts?.[0]?.prompt || `${topic.focusKeyword || topic.keyword}, modern American lifestyle, clean editorial photography, bright natural lighting`;
+      const imgData = await generateImageBase64(imgPrompt, process.env.GEMINI_API_KEY);
+      const cloudinaryUrl = await uploadWebpToCloudinary(imgData, slug);
+      if (cloudinaryUrl) {
+        heroImage = cloudinaryUrl;
+        console.log(`Uploaded compressed WebP to Cloudinary: ${cloudinaryUrl}`);
+      }
+    }
 
     const postDoc = {
       slug,
