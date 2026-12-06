@@ -1,26 +1,12 @@
-const TOP_OFFERS = [
-  {
-    title: 'American Prizes — Amazon $1,000',
-    note: 'Up to $1,000 · Eligible US residents 18+',
-    url: 'https://exoticlead.com/track.php?offer_id=31&aff_id=4342',
-  },
-  {
-    title: 'Cash App $850',
-    note: 'Up to $850 · Eligible US residents 18+',
-    url: 'https://exoticlead.com/track.php?offer_id=2&aff_id=4342',
-  },
-  {
-    title: 'Survey Junkie (US Paid Surveys)',
-    note: 'US-only survey panel · Free to join',
-    url: 'https://exoticlead.com/track.php?offer_id=73&aff_id=4342',
-  },
-];
-
 export default async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, {
       status: 204,
-      headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' },
+      headers: {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type',
+      },
     });
   }
 
@@ -67,27 +53,36 @@ export default async (req) => {
     return Response.json({ error: 'Brevo contact error', details: errText }, { status: 502 });
   }
 
-  // Send instant Welcome Email with top 3 USA offers if BREVO_SENDER_EMAIL is configured
+  // Send a personal, plain-text-style Welcome Email for higher Primary Inbox deliverability
   const senderEmail = process.env.BREVO_SENDER_EMAIL;
   if (senderEmail) {
-    const offerRows = TOP_OFFERS.map(
-      (o) => `<li style="margin-bottom:12px;"><strong>${o.title}</strong> (${o.note})<br><a href="${o.url}" style="color:#059669;font-weight:bold;">Check Eligibility &rarr;</a></li>`
-    ).join('');
+    const siteUrl = 'https://rewardharbor-usa-offers.netlify.app';
+    const textContent = [
+      'Hi there,',
+      '',
+      'Thanks for joining RewardHarbor. Whenever we verify new US gift card, cash reward, or survey programs, we share them here.',
+      '',
+      'You can browse our latest curated US listings anytime here:',
+      `${siteUrl}/#popular`,
+      '',
+      'And if you want to see how advertiser eligibility and deal tiers work before starting, check our latest guides:',
+      `${siteUrl}/blog/`,
+      '',
+      'Best,',
+      'RewardHarbor Team',
+      '',
+      '---',
+      'You received this email because you subscribed on RewardHarbor. Reply to this email anytime to unsubscribe.',
+    ].join('\n');
 
     await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'api-key': apiKey },
       body: JSON.stringify({
-        sender: { name: 'RewardHarbor USA', email: senderEmail },
+        sender: { name: 'RewardHarbor', email: senderEmail },
         to: [{ email }],
-        subject: 'Your Top 3 Eligible USA Reward Offers Inside',
-        htmlContent: `
-          <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;color:#16213d;">
-            <h2 style="color:#0b1533;">Welcome to RewardHarbor!</h2>
-            <p>Thanks for subscribing. Here are 3 popular USA reward opportunities you can explore right now:</p>
-            <ul>${offerRows}</ul>
-            <p style="font-size:12px;color:#64748b;">RewardHarbor is an independent offer directory. Advertiser terms and US eligibility rules apply.</p>
-          </div>`,
+        subject: 'Welcome to RewardHarbor — quick note',
+        textContent,
       }),
     }).catch(() => {});
   }
