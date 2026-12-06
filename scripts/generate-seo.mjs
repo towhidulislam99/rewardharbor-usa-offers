@@ -470,6 +470,50 @@ const main = () => {
                 : ''
             }
             ${faqsHtml}
+            <section class="top-offer-callout" aria-label="Get new USA offer alerts">
+              <div class="top-offer-callout-head">
+                <strong>Get Weekly USA Gift Card &amp; Cash Offer Alerts</strong>
+                <span class="verified-pill">Free · Unsubscribe Anytime</span>
+              </div>
+              <form id="blog-email-form" style="display:grid;gap:10px;">
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <input name="email" type="email" required placeholder="Enter your email (e.g. you@example.com)" style="flex:1;min-width:220px;height:44px;padding:0 14px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;" />
+                  <button type="submit" class="blog-read-link" style="margin-top:0;border:0;height:44px;">Get Top Offers →</button>
+                </div>
+                <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#475569;cursor:pointer;">
+                  <input name="consent" type="checkbox" required style="margin-top:3px;" />
+                  <span>I agree to receive occasional RewardHarbor offer updates and can unsubscribe anytime.</span>
+                </label>
+                <p id="blog-email-status" role="status" aria-live="polite" style="margin:0;font-size:12px;font-weight:600;color:#059669;"></p>
+              </form>
+              <script>
+                (function () {
+                  var f = document.getElementById('blog-email-form');
+                  var st = document.getElementById('blog-email-status');
+                  if (!f || !st) return;
+                  f.addEventListener('submit', async function (e) {
+                    e.preventDefault();
+                    var fd = new FormData(f);
+                    st.style.color = '#475569';
+                    st.textContent = 'Subscribing...';
+                    try {
+                      var res = await fetch('/.netlify/functions/subscribe', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email: fd.get('email'), consent: true, source: 'blog_article' })
+                      });
+                      if (!res.ok) throw new Error('Failed');
+                      f.reset();
+                      st.style.color = '#059669';
+                      st.textContent = 'You are subscribed! Check your inbox for top USA offers.';
+                    } catch (err) {
+                      st.style.color = '#dc2626';
+                      st.textContent = 'Could not complete signup right now. Please try again later.';
+                    }
+                  });
+                })();
+              </script>
+            </section>
             <div class="trust-callout">
               <h3>Editorial &amp; Advertiser Transparency</h3>
               <p>RewardHarbor is an independent USA offer directory. We do not issue gift cards or process payouts directly; each participating advertiser sets its own terms, deal tiers, and verification rules. <a href="/editorial-policy/" style="color:#f5b942;text-decoration:underline;">Read our Editorial Policy →</a></p>

@@ -6,6 +6,7 @@ const isConfigured = (value) => typeof value === 'string'
   && !/YOUR_|REPLACE|XXXXXXXX|\.example(?:\/|$)/i.test(value);
 const isSecureEndpoint = (value) => {
   if (!isConfigured(value)) return false;
+  if (value.startsWith('/')) return true;
   try {
     return new URL(value).protocol === 'https:';
   } catch {
