@@ -9,7 +9,21 @@ export const SITE_CONFIG = {
   defaultOgImage: '/assets/banner-images/Amazon $1,000 Gift Card.webp',
   adsterra: {
     scriptHost: 'https://eatingjudgelos.com',
-    topBanner: { key: '3f03bff4ac94425c640bbf122d14569f', width: 728, height: 90 },
-    rectBanner: { key: '2c9d676def04f1732337ae2be983cb8a', width: 300, height: 250 },
+    topBanner: {
+      key: '3f03bff4ac94425c640bbf122d14569f',
+      width: 728,
+      height: 90,
+      src: 'https://eatingjudgelos.com/3f03bff4ac94425c640bbf122d14569f/invoke.js',
+    },
+    rectBanner: {
+      key: '2c9d676def04f1732337ae2be983cb8a',
+      width: 300,
+      height: 250,
+      src: 'https://bicea.org/22/2c9d676def04f1732337ae2be983cb8a',
+    },
+    nativeBanner: {
+      key: '4a91e122ef62260171c61d8f77ceb785',
+      src: 'https://bicea.org/21/4a91e122ef62260171c61d8f77ceb785',
+    },
   },
 };

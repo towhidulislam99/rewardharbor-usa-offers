@@ -660,3 +660,7 @@ body { background: var(--paper); }
 .blog-feed-list .blog-featured-card:hover { transform: translateY(-3px); border-color: rgba(245, 185, 66, .65); box-shadow: 0 20px 44px rgba(11, 21, 51, .1); }
 .blog-featured-copy h2 a { color: inherit; }
 .blog-featured-copy h2 a:hover { color: var(--blue); }
+
+/* Native Adsterra Banner & Mobile 728x90 Guard */
+.ad-slot-native { max-width: 1212px; width: 100%; min-height: 0; padding: 14px 16px; }
+@media (max-width: 760px) { .ad-slot-top-banner { display: none !important; } }

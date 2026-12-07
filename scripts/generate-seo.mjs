@@ -47,6 +47,25 @@ const loadPosts = () => {
 const adsterraScriptSnippet = () => `
   <script>
     (function () {
+      var nativeSlots = document.querySelectorAll('.ad-slot[data-ad-provider="adsterra-native"]');
+      nativeSlots.forEach(function (slot) {
+        var key = slot.getAttribute('data-ad-key');
+        var src = slot.getAttribute('data-ad-src');
+        var s = document.createElement('script');
+        s.async = true;
+        s.setAttribute('data-cfasync', 'false');
+        s.src = src;
+        s.onload = function () {
+          slot.setAttribute('data-ad-state', 'loaded');
+          setTimeout(function () {
+            var c = document.getElementById('container-' + key);
+            if (!c || c.children.length === 0) slot.setAttribute('data-ad-state', 'empty');
+          }, 4000);
+        };
+        s.onerror = function () { slot.setAttribute('data-ad-state', 'error'); };
+        slot.appendChild(s);
+      });
+
       var slots = document.querySelectorAll('.ad-slot[data-ad-provider="adsterra"]');
       var queue = Promise.resolve();
       slots.forEach(function (slot) {
@@ -55,10 +74,12 @@ const adsterraScriptSnippet = () => `
             var key = slot.getAttribute('data-ad-key');
             var width = Number(slot.getAttribute('data-ad-width'));
             var height = Number(slot.getAttribute('data-ad-height'));
+            var customSrc = slot.getAttribute('data-ad-src');
             var s = document.createElement('script');
             window.atOptions = { key: key, format: 'iframe', height: height, width: width, params: {} };
             s.async = false;
-            s.src = '${SITE_CONFIG.adsterra.scriptHost}/' + encodeURIComponent(key) + '/invoke.js';
+            s.setAttribute('data-cfasync', 'false');
+            s.src = customSrc || '${SITE_CONFIG.adsterra.scriptHost}/' + encodeURIComponent(key) + '/invoke.js';
             s.onload = function () {
               slot.setAttribute('data-ad-state', 'loaded');
               setTimeout(function () {
@@ -79,10 +100,16 @@ const adsterraScriptSnippet = () => `
     })();
   </script>`;
 
-const renderAdSlot = (placement, label, { key, width, height }) => `
-  <div class="ad-slot ad-slot-${placement}" data-ad-slot="${placement}" data-ad-provider="adsterra" data-ad-key="${key}" data-ad-width="${width}" data-ad-height="${height}" aria-label="${esc(label)}">
+const renderAdSlot = (placement, label, { key, width, height, src = '' }) => `
+  <div class="ad-slot ad-slot-${placement}" data-ad-slot="${placement}" data-ad-provider="adsterra" data-ad-key="${key}" data-ad-width="${width}" data-ad-height="${height}"${src ? ` data-ad-src="${esc(src)}"` : ''} aria-label="${esc(label)}">
     <span class="ad-label">Advertisement</span>
     <div class="ad-content" aria-label="${esc(label)}"></div>
+  </div>`;
+
+const renderNativeAdSlot = (placement, label, { key, src }) => `
+  <div class="ad-slot ad-slot-native ad-slot-${placement}" data-ad-slot="${placement}" data-ad-provider="adsterra-native" data-ad-key="${esc(key)}" data-ad-src="${esc(src)}" aria-label="${esc(label)}">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-content" style="width:100%;display:block;"><div id="container-${esc(key)}"></div></div>
   </div>`;
 
 const renderHeader = () => `
@@ -500,6 +527,7 @@ const main = () => {
             }
             ${faqsHtml}
             ${relatedPostsHtml}
+            ${renderNativeAdSlot('native-article', 'Adsterra native recommendations', SITE_CONFIG.adsterra.nativeBanner)}
             <section class="top-offer-callout" aria-label="Get new USA offer alerts">
               <div class="top-offer-callout-head">
                 <strong>Get Weekly USA Gift Card &amp; Cash Offer Alerts</strong>

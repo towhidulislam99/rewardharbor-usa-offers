@@ -144,10 +144,17 @@ const cardVisual = (item) => {
   </div>`;
 };
 
-const adSlot = (placement, label, key, width, height) => `
-  <div class="ad-slot ad-slot-${placement}" data-ad-slot="${placement}" data-ad-provider="adsterra" data-ad-key="${key}" data-ad-width="${width}" data-ad-height="${height}" aria-label="${esc(label)}">
+const adSlot = (placement, label, key, width, height, customSrc = '') => `
+  <div class="ad-slot ad-slot-${placement}" data-ad-slot="${placement}" data-ad-provider="adsterra" data-ad-key="${key}" data-ad-width="${width}" data-ad-height="${height}"${customSrc ? ` data-ad-src="${esc(customSrc)}"` : ''} aria-label="${esc(label)}">
     <span class="ad-label">Advertisement</span>
     <div class="ad-content" aria-label="${esc(label)}"></div>
+    <span class="ad-status" role="status" aria-live="polite"></span>
+  </div>`;
+
+const adSlotNative = (placement, label, key, src) => `
+  <div class="ad-slot ad-slot-native ad-slot-${placement}" data-ad-slot="${placement}" data-ad-provider="adsterra-native" data-ad-key="${key}" data-ad-src="${esc(src)}" aria-label="${esc(label)}">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-content" style="width:100%;display:block;"><div id="container-${esc(key)}"></div></div>
     <span class="ad-status" role="status" aria-live="polite"></span>
   </div>`;
 
@@ -274,7 +281,7 @@ app.innerHTML = `
         <div class="section-heading"><div><div class="eyebrow muted"><span class="eyebrow-icon">✦</span> Full offer directory</div><h2 id="offers-title">Browse all offers</h2></div><span class="section-count" id="all-count">0 offers</span></div>
         <div class="directory-controls"><label class="search-box"><span aria-hidden="true">⌕</span><input id="offer-search" type="search" placeholder="Search offers" aria-label="Search offers" /></label><label class="select-box"><span>Category</span><select id="category-filter" aria-label="Filter by category"></select></label><label class="select-box"><span>Sort</span><select id="sort-filter" aria-label="Sort offers"><option value="popular">Featured order</option><option value="az">A–Z</option><option value="value">Reward value</option></select></label></div>
         <div class="offer-grid all-grid" id="all-grid"></div>
-        <div class="all-ad-wrap">${adSlot('directory-banner', 'Adsterra directory banner · 300×250', '2c9d676def04f1732337ae2be983cb8a', 300, 250)}</div>
+        <div class="all-ad-wrap">${adSlot('directory-banner', 'Adsterra directory banner · 300×250', '2c9d676def04f1732337ae2be983cb8a', 300, 250, 'https://bicea.org/22/2c9d676def04f1732337ae2be983cb8a')}</div>
       </section>
 
       <section class="how-section" id="how-it-works" aria-labelledby="how-title">
@@ -302,6 +309,8 @@ app.innerHTML = `
           <a class="hub-card" href="/blog/cash-app-reward-offers-usa-legit-guide/"><span class="hub-tag">Guide</span><h3>Cash App $750–$850 Breakdown</h3><p>How verification works and tips to qualify cleanly.</p></a>
         </div>
       </section>
+
+      ${adSlotNative('native-home', 'Adsterra native banner', '4a91e122ef62260171c61d8f77ceb785', 'https://bicea.org/21/4a91e122ef62260171c61d8f77ceb785')}
 
       <section class="faq-section section-block" id="faq" aria-labelledby="faq-title"><div class="section-heading"><div><div class="eyebrow muted"><span class="eyebrow-icon">✦</span> Good to know</div><h2 id="faq-title">Frequently asked questions</h2></div></div><div class="faq-list"><details open><summary>Is RewardHarbor the advertiser or gift card issuer?</summary><p>No. RewardHarbor is an independent directory. Selecting an offer takes you to a third-party advertiser, and that advertiser’s terms control participation and any reward.</p></details><details><summary>Do all offers have the same requirements?</summary><p>No. Requirements, eligibility, availability and reward details vary by offer. Review the destination page carefully before taking action.</p></details><details><summary>Why do I see an advertisement on the page?</summary><p>RewardHarbor may display clearly labeled advertising to support the directory. Ads are separate from offer cards and are not endorsements of any specific offer.</p></details><details><summary>Are the offers available in every state?</summary><p>Not necessarily. Offer eligibility can vary by state, age and other advertiser rules. Check the offer page for the current requirements.</p></details></div></section>
 
@@ -389,6 +398,27 @@ let carouselTimer;
 let adLoadingQueue = Promise.resolve();
 
 const loadAdSlots = (root = document) => {
+  const nativeSlots = [...root.querySelectorAll('.ad-slot[data-ad-provider="adsterra-native"]:not([data-ad-state])')]
+    .filter((slot) => !slot.closest('[hidden]'));
+  for (const slot of nativeSlots) {
+    slot.dataset.adState = 'loading';
+    const key = slot.dataset.adKey;
+    const src = slot.dataset.adSrc;
+    const script = document.createElement('script');
+    script.async = true;
+    script.dataset.cfasync = 'false';
+    script.src = src;
+    script.onload = () => {
+      slot.dataset.adState = 'loaded';
+      window.setTimeout(() => {
+        const c = document.getElementById(`container-${key}`);
+        if (!c || c.children.length === 0) slot.dataset.adState = 'empty';
+      }, 4000);
+    };
+    script.onerror = () => { slot.dataset.adState = 'error'; };
+    slot.append(script);
+  }
+
   const slots = [...root.querySelectorAll('.ad-slot[data-ad-provider="adsterra"]:not([data-ad-state])')]
     .filter((slot) => !slot.closest('[hidden]'));
   for (const slot of slots) {
@@ -397,11 +427,13 @@ const loadAdSlots = (root = document) => {
       const key = slot.dataset.adKey;
       const width = Number(slot.dataset.adWidth);
       const height = Number(slot.dataset.adHeight);
+      const customSrc = slot.dataset.adSrc;
       const script = document.createElement('script');
       const status = slot.querySelector('.ad-status');
       window.atOptions = { key, format: 'iframe', height, width, params: {} };
       script.async = false;
-      script.src = `https://eatingjudgelos.com/${encodeURIComponent(key)}/invoke.js`;
+      script.dataset.cfasync = 'false';
+      script.src = customSrc || `https://eatingjudgelos.com/${encodeURIComponent(key)}/invoke.js`;
       script.onload = () => {
         slot.dataset.adState = 'loaded';
         window.setTimeout(() => {
