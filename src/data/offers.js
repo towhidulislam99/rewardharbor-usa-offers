@@ -125,18 +125,26 @@ const offer = (id, title, url, category, amount, theme, region = 'US', imageUrl 
 
 export const smartLinkUrl = 'https://app.trcefy.com/sl?id=6a2050db46d3cf0d62f32aa4&pid=2&sub2=u809907&sub6=s2smartLink&sub5=s1SUBID1HERE';
 
-const customOffers = (Array.isArray(customOffersData) ? customOffersData : []).map((c, idx) =>
-  offer(
-    c.id || 90000 + idx,
-    c.title,
-    c.url,
-    c.category || 'gift-cards',
-    c.amount || 'Explore offer',
-    c.theme || 'gold',
-    c.region || 'US',
-    c.imageUrl || c.image || null
-  )
-);
+const customOffers = (Array.isArray(customOffersData) ? customOffersData : [])
+  .map((c, idx) => ({
+    ...offer(
+      c.id || 90000 + idx,
+      c.title,
+      c.url,
+      c.category || 'gift-cards',
+      c.amount || 'Explore offer',
+      c.theme || 'gold',
+      c.region || 'US',
+      c.imageUrl || c.image || null
+    ),
+    payout: Number(c.payout || 0),
+    addedAt: c.addedAt || '',
+    featured: c.featured !== false,
+  }))
+  .sort((a, b) => {
+    const dateCmp = String(b.addedAt).localeCompare(String(a.addedAt));
+    return dateCmp !== 0 ? dateCmp : b.payout - a.payout;
+  });
 
 const baseOffers = [
   offer(5, 'Unclaimed Money Search', 'https://exoticlead.com/track.php?offer_id=5&aff_id=4342', 'promotional', 'Explore offer', 'navy'),

@@ -390,7 +390,12 @@ const sortFilter = document.querySelector('#sort-filter');
 const spotlightTrack = document.querySelector('#spotlight-track');
 const spotlightViewport = document.querySelector('#spotlight-viewport');
 const carouselDots = document.querySelector('#carousel-dots');
-const carouselOffers = popularOffers.slice(0, 5);
+const getSpotlightOffers = () => {
+  const newestCustom = popularOffers.filter((o) => o.id >= 90000).slice(0, 3);
+  const topPopular = popularOffers.filter((o) => o.id < 90000);
+  return [...newestCustom, ...topPopular].slice(0, 5);
+};
+const carouselOffers = getSpotlightOffers();
 const exitIntent = document.querySelector('#exit-intent');
 const scrollSheet = document.querySelector('#scroll-sheet');
 const mobileStickyCta = document.querySelector('#mobile-sticky-cta');
