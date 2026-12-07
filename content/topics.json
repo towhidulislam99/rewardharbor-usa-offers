@@ -34,7 +34,9 @@
       62,
       63
     ],
-    "status": "pending"
+    "status": "published",
+    "publishedAt": "2026-12-07",
+    "slug": "unclaimed-money-search-free-usa-guide"
   },
   {
     "keyword": "How to Get $250 McDonald's Gift Card & Dining Rewards in the USA",
@@ -45,7 +47,9 @@
       96,
       69
     ],
-    "status": "pending"
+    "status": "published",
+    "publishedAt": "2026-12-07",
+    "slug": "mcdonalds-gift-card-rewards-usa"
   },
   {
     "keyword": "Free Sample Mystery Boxes in the USA 2026: What Is Legit?",
@@ -705,6 +709,28 @@
   {
     "keyword": "Forget free samples: young South Koreans are paying top dollar for retail festivals: USA Guide & Eligible Alternatives (2026)",
     "focusKeyword": "Forget free samples: young South Koreans are paying top",
+    "category": "samples",
+    "featuredOfferIds": [
+      58,
+      77
+    ],
+    "source": "usa-trends-rss",
+    "status": "pending"
+  },
+  {
+    "keyword": "How to Get Free Diapers and Other Must-Have Items for Your Baby: USA Guide & Eligible Alternatives (2026)",
+    "focusKeyword": "How to Get Free Diapers and Other Must-Have Items for Y",
+    "category": "samples",
+    "featuredOfferIds": [
+      58,
+      77
+    ],
+    "source": "usa-trends-rss",
+    "status": "pending"
+  },
+  {
+    "keyword": "This type of Costco has no $1.50 hot dogs or free samples, and it’s coming to a major U.S. city: USA Guide & Eligible Alternatives (2026)",
+    "focusKeyword": "This type of Costco has no $1.50 hot dogs or free sampl",
     "category": "samples",
     "featuredOfferIds": [
       58,
