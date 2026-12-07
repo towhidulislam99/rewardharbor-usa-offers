@@ -30,8 +30,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Fetch trending USA topics and sync custom offers
+      - name: Fetch FlexMediaX US offers, trending topics, and sync custom offers
+        env:
+          FLEXMEDIAX_API_KEY: ${{ secrets.FLEXMEDIAX_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
         run: |
+          node scripts/sync-flexmediax.mjs
           node scripts/sync-offers.mjs
           node scripts/fetch-trends.mjs
 

@@ -156,6 +156,15 @@ Return ONLY valid JSON (no markdown fences) matching this exact schema:
 }`;
 };
 
+const parseJsonSafely = (raw) => {
+  const cleaned = String(raw || '')
+    .trim()
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .replace(/,\s*([}\]])/g, '$1');
+  return JSON.parse(cleaned);
+};
+
 const callGemini = async (prompt, apiKey) => {
   const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
@@ -175,7 +184,7 @@ const callGemini = async (prompt, apiKey) => {
   const data = await res.json();
   const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
   if (!text) throw new Error('Empty response from Gemini API');
-  return JSON.parse(text);
+  return parseJsonSafely(text);
 };
 
 const callOpenAI = async (prompt, apiKey) => {
@@ -235,7 +244,18 @@ const generateArticleContent = async (topic, matchedOffers) => {
     };
   }
 
-  if (geminiKey) return callGemini(prompt, geminiKey);
+  if (geminiKey) {
+    let lastErr;
+    for (let attempt = 1; attempt <= 2; attempt += 1) {
+      try {
+        return await callGemini(prompt, geminiKey);
+      } catch (err) {
+        lastErr = err;
+        console.warn(`Gemini attempt ${attempt} failed (${err.message}), retrying...`);
+      }
+    }
+    throw lastErr;
+  }
   if (openaiKey) return callOpenAI(prompt, openaiKey);
 
   throw new Error('Missing API key: set GEMINI_API_KEY or OPENAI_API_KEY (or pass --dry-run to test).');
@@ -354,7 +374,13 @@ const main = async () => {
       ? matchedOffers
       : allOffers.filter((o) => o.category === topic.category && o.region !== 'UK').slice(0, 4);
 
-    const generated = await generateArticleContent(topic, fallbackOffers);
+    let generated;
+    try {
+      generated = await generateArticleContent(topic, fallbackOffers);
+    } catch (err) {
+      console.warn(`Skipping topic "${topic.keyword}" after error: ${err.message}`);
+      continue;
+    }
     const slug = slugify(generated.slug || fallbackSlug);
     const outPath = path.join(postsDir, `${slug}.json`);
 

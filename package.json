@@ -9,6 +9,7 @@
     "build": "node scripts/sync-offers.mjs && vite build && node scripts/generate-seo.mjs",
     "preview": "vite preview --host 0.0.0.0 --port 3000",
     "sync-offers": "node scripts/sync-offers.mjs",
+    "sync-flexmediax": "node scripts/sync-flexmediax.mjs",
     "add-offer": "node scripts/add-offer.mjs",
     "fetch-trends": "node scripts/fetch-trends.mjs",
     "auto-post": "node scripts/auto-post.mjs"
