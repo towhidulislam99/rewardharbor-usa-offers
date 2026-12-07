@@ -92,13 +92,30 @@ const main = async () => {
     return;
   }
 
-  const endpoint = `https://flexmediax.com/api/v1/offers?api_key=${encodeURIComponent(apiKey)}&country=US`;
-  const res = await fetch(endpoint, { headers: { Accept: 'application/json' } });
-  if (!res.ok) {
-    throw new Error(`FlexMediaX API error ${res.status}: ${await res.text()}`);
-  }
+  const baseUrl = process.env.FLEXMEDIAX_API_URL || 'https://flexmediax.com/api/v1/offers';
+  const endpoint = `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}api_key=${encodeURIComponent(apiKey)}&country=US`;
 
-  const payload = await res.json();
+  let payload;
+  try {
+    const res = await fetch(endpoint, {
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(12000),
+    });
+    if (!res.ok) {
+      console.warn(`FlexMediaX API unavailable (${res.status}): ${await res.text().catch(() => '')}`);
+      console.warn('Skipping FlexMediaX sync cleanly so the rest of the auto-post pipeline continues.');
+      return;
+    }
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      console.warn(`FlexMediaX API returned non-JSON (${contentType}); skipping sync cleanly.`);
+      return;
+    }
+    payload = await res.json();
+  } catch (err) {
+    console.warn(`FlexMediaX API request failed (${err.message}); skipping sync cleanly.`);
+    return;
+  }
   const rawOffers = Array.isArray(payload?.offers) ? payload.offers : [];
   if (!rawOffers.length) {
     console.log('FlexMediaX returned 0 active US offers.');
