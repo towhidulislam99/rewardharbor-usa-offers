@@ -25,5 +25,11 @@ export const SITE_CONFIG = {
       key: '4a91e122ef62260171c61d8f77ceb785',
       src: 'https://bicea.org/21/4a91e122ef62260171c61d8f77ceb785',
     },
+    mobileBanner: {
+      key: '1318207e3a5c7c76ba757c8766d063c1',
+      width: 320,
+      height: 50,
+      src: 'https://bicea.org/22/1318207e3a5c7c76ba757c8766d063c1',
+    },
   },
 };

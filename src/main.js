@@ -264,6 +264,7 @@ app.innerHTML = `
       </section>
 
       ${adSlot('top-banner', 'Adsterra top banner · 728×90', '3f03bff4ac94425c640bbf122d14569f', 728, 90)}
+      ${adSlot('mobile-banner', 'Adsterra mobile banner · 320×50', '1318207e3a5c7c76ba757c8766d063c1', 320, 50, 'https://bicea.org/22/1318207e3a5c7c76ba757c8766d063c1')}
 
       <section class="section-block popular-section" id="popular" aria-labelledby="popular-title">
         <div class="section-heading"><div><div class="eyebrow muted"><span class="eyebrow-icon">✦</span> Curated for a quicker browse</div><h2 id="popular-title">Popular offers</h2></div><span class="section-count">${popularOffers.length} featured</span></div>
@@ -483,7 +484,7 @@ const renderPopular = () => {
   if (popularCategory === 'all' && list.length > 16) {
     const firstBatch = list.slice(0, 16).map(offerCard).join('');
     const secondBatch = list.slice(16).map(offerCard).join('');
-    popularGrid.innerHTML = `${firstBatch}<div class="grid-ad-slot">${adSlot('top-banner', 'Adsterra mid-grid banner · 728×90', '3f03bff4ac94425c640bbf122d14569f', 728, 90)}</div>${secondBatch}`;
+    popularGrid.innerHTML = `${firstBatch}<div class="grid-ad-slot">${adSlot('top-banner', 'Adsterra mid-grid banner · 728×90', '3f03bff4ac94425c640bbf122d14569f', 728, 90)}${adSlot('mobile-banner', 'Adsterra mobile banner · 320×50', '1318207e3a5c7c76ba757c8766d063c1', 320, 50, 'https://bicea.org/22/1318207e3a5c7c76ba757c8766d063c1')}</div>${secondBatch}`;
   } else {
     popularGrid.innerHTML = renderCards(list, 'No popular offers in this category yet.');
   }

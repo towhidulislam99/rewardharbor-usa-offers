@@ -336,6 +336,7 @@ const main = () => {
       ${catPillsHtml}
       ${featuredLeadHtml}
       ${renderAdSlot('top-banner', 'Adsterra top banner · 728×90', SITE_CONFIG.adsterra.topBanner)}
+      ${renderAdSlot('mobile-banner', 'Adsterra mobile banner · 320×50', SITE_CONFIG.adsterra.mobileBanner)}
       <div class="blog-feed-list">${blogFeedHtml}</div>
     `,
   });
@@ -404,7 +405,7 @@ const main = () => {
              </div>`
           : '';
         const inlineAdHtml = idx === 0
-          ? renderAdSlot('top-banner', 'Adsterra in-article banner · 728×90', SITE_CONFIG.adsterra.topBanner)
+          ? `${renderAdSlot('top-banner', 'Adsterra in-article banner · 728×90', SITE_CONFIG.adsterra.topBanner)}${renderAdSlot('mobile-banner', 'Adsterra mobile banner · 320×50', SITE_CONFIG.adsterra.mobileBanner)}`
           : '';
         const subsectionsHtml = (sec.subsections || [])
           .map(
@@ -519,6 +520,7 @@ const main = () => {
             ${tocHtml}
             ${sectionsHtml}
             ${renderAdSlot('top-banner', 'Adsterra mid-article banner · 728×90', SITE_CONFIG.adsterra.topBanner)}
+            ${renderAdSlot('mobile-banner', 'Adsterra mobile banner · 320×50', SITE_CONFIG.adsterra.mobileBanner)}
             ${
               featuredOffers.length
                 ? `<h2>All Eligible USA Offers Mentioned in This Guide</h2>
@@ -663,6 +665,7 @@ const main = () => {
           <p>${esc(meta.description)}</p>
         </section>
         ${renderAdSlot('top-banner', 'Adsterra top banner · 728×90', SITE_CONFIG.adsterra.topBanner)}
+      ${renderAdSlot('mobile-banner', 'Adsterra mobile banner · 320×50', SITE_CONFIG.adsterra.mobileBanner)}
         <div class="article-offers-grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));">
           ${catOffers.map(renderStaticOfferCard).join('')}
         </div>

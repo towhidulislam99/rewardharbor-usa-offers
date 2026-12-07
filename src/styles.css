@@ -664,3 +664,8 @@ body { background: var(--paper); }
 /* Native Adsterra Banner & Mobile 728x90 Guard */
 .ad-slot-native { max-width: 1212px; width: 100%; min-height: 0; padding: 14px 16px; }
 @media (max-width: 760px) { .ad-slot-top-banner { display: none !important; } }
+
+/* Mobile 320x50 Banner */
+.ad-slot-mobile-banner { display: none; min-height: 0; }
+.ad-slot-mobile-banner .ad-content { width: 320px; height: 50px; }
+@media (max-width: 760px) { .ad-slot-mobile-banner { display: flex; } }
