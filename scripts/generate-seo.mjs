@@ -607,6 +607,7 @@ const main = () => {
                   .join('')}
               </ul>
             </div>
+            ${renderAdSlot('skyscraper', 'Adsterra sidebar skyscraper · 160×600', SITE_CONFIG.adsterra.skyscraperBanner)}
           </aside>
         </div>
       `,

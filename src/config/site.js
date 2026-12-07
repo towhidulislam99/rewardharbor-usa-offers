@@ -31,5 +31,11 @@ export const SITE_CONFIG = {
       height: 50,
       src: 'https://bicea.org/22/1318207e3a5c7c76ba757c8766d063c1',
     },
+    skyscraperBanner: {
+      key: '02a8cbcba35c7d9fe32f98f508c02059',
+      width: 160,
+      height: 600,
+      src: 'https://bicea.org/22/02a8cbcba35c7d9fe32f98f508c02059',
+    },
   },
 };

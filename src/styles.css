@@ -25,7 +25,7 @@ body { margin: 0; min-width: 320px; background: var(--paper); }
 a { color: inherit; text-decoration: none; }
 button, input, select { font: inherit; }
 button { cursor: pointer; }
-.site-shell { overflow: hidden; }
+.site-shell { overflow: clip; }
 
 .notice-bar { min-height: 32px; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 7px 20px; background: var(--navy); color: #dce6ff; font-size: 11px; font-weight: 600; letter-spacing: .03em; }
 .notice-dot { width: 7px; height: 7px; border-radius: 99px; background: var(--gold); box-shadow: 0 0 0 4px rgba(245, 185, 66, .14); }
@@ -355,7 +355,7 @@ button { cursor: pointer; }
 .article-body h2 { margin: 28px 0 12px; color: var(--navy); font: 700 22px/1.25 'Plus Jakarta Sans', sans-serif; letter-spacing: -.04em; }
 .article-body p { margin: 0 0 16px; color: #36425c; font-size: 15px; line-height: 1.78; }
 .article-body ul { margin: 0 0 18px; padding-left: 20px; color: #36425c; font-size: 15px; line-height: 1.75; }
-.article-sidebar { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 20px; }
+.article-sidebar { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 96px; }
 .sidebar-box { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
 .sidebar-box h3 { margin: 0 0 12px; color: var(--navy); font: 700 16px 'Plus Jakarta Sans', sans-serif; }
 .article-offers-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 28px 0; }
@@ -437,7 +437,7 @@ button { cursor: pointer; }
 
 /* Fintech Surface Contrast, Brand Strip, Mobile Quick Nav, Enterprise Footer & 100% Responsive Polish */
 :root { --paper: #f4f7fb; }
-html, body, .site-shell { overflow-x: hidden; max-width: 100%; }
+html, body, .site-shell { overflow-x: clip; max-width: 100%; }
 body { background: var(--paper); }
 .hero-section { position: relative; background: radial-gradient(circle at 12% 18%, rgba(37, 99, 235, .07), transparent 44%), radial-gradient(circle at 86% 24%, rgba(245, 185, 66, .09), transparent 40%); }
 
@@ -669,3 +669,8 @@ body { background: var(--paper); }
 .ad-slot-mobile-banner { display: none; min-height: 0; }
 .ad-slot-mobile-banner .ad-content { width: 320px; height: 50px; }
 @media (max-width: 760px) { .ad-slot-mobile-banner { display: flex; } }
+
+/* Desktop Sidebar 160x600 Skyscraper */
+.ad-slot-skyscraper { width: fit-content; min-height: 0; padding: 10px; margin: 0 auto; }
+.ad-slot-skyscraper .ad-content { width: 160px; height: 600px; }
+@media (max-width: 960px) { .ad-slot-skyscraper { display: none !important; } }
