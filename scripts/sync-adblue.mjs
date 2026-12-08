@@ -31,10 +31,21 @@ const extractAmountLabel = (name) => {
   return match ? `Up to ${match[0]}` : 'Explore offer';
 };
 
+const getHighResFallbackImage = (title, category) => {
+  const t = String(title || '').toLowerCase();
+  if (/walmart/.test(t)) return '/assets/banner-images/Walmart Rewards $1,000.webp';
+  if (/amazon/.test(t)) return '/assets/banner-images/Amazon $1,000 Gift Card.webp';
+  if (/visa/.test(t)) return '/assets/banner-images/Visa Gift Card $1,000.webp';
+  if (/paypal/.test(t)) return '/assets/offer-images/ad_20780_6ab6a15740858-ezgif.com-png-to-webp-converter.webp';
+  if (/cash app|cash/.test(t) || category === 'cash') return '/assets/banner-images/Cash App $850.webp';
+  if (category === 'surveys') return '/assets/offer-images/ad_14071_6aa03170291c8-ezgif.com-png-to-webp-converter.webp';
+  return '/assets/banner-images/Amazon $1,000 Gift Card.webp';
+};
+
 const generateCardImageBase64 = async (offerTitle, apiKey) => {
   if (!apiKey || !offerTitle) return null;
   try {
-    const prompt = `Clean modern US promotional reward card graphic for "${offerTitle}", bright studio background, minimalist fintech aesthetic, high contrast, no clutter, 16:9`;
+    const prompt = `Ultra-sharp commercial advertising photography for a US consumer reward promotion "${offerTitle}", crisp modern studio lighting, sleek gift card or smartphone mockup on clean dark-navy and gold desk, editorial quality, no blurry text, 16:9`;
     const url = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${encodeURIComponent(apiKey)}`;
     const res = await fetch(url, {
       method: 'POST',
@@ -153,10 +164,13 @@ const main = async () => {
     const amount = extractAmountLabel(item.title);
     const slugId = `abm-${nextId}`;
 
-    let imageUrl = item.image;
-    if (!imageUrl && !dryRun && process.env.CLOUDINARY_CLOUD_NAME && process.env.GEMINI_API_KEY) {
+    let imageUrl = null;
+    if (!dryRun && process.env.CLOUDINARY_CLOUD_NAME && process.env.GEMINI_API_KEY) {
       const imgData = await generateCardImageBase64(item.title, process.env.GEMINI_API_KEY);
       imageUrl = await uploadWebpToCloudinary(imgData, slugId);
+    }
+    if (!imageUrl) {
+      imageUrl = getHighResFallbackImage(item.title, category);
     }
 
     const newOffer = {

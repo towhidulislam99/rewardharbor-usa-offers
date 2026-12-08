@@ -47,69 +47,39 @@ const loadPosts = () => {
 const adsterraScriptSnippet = () => `
   <script>
     (function () {
-      var nativeSlots = document.querySelectorAll('.ad-slot[data-ad-provider="adsterra-native"]');
-      nativeSlots.forEach(function (slot) {
-        var key = slot.getAttribute('data-ad-key');
-        var src = slot.getAttribute('data-ad-src');
-        var s = document.createElement('script');
-        s.async = true;
-        s.setAttribute('data-cfasync', 'false');
-        s.src = src;
-        s.onload = function () {
-          slot.setAttribute('data-ad-state', 'loaded');
-          setTimeout(function () {
-            var c = document.getElementById('container-' + key);
-            if (!c || c.children.length === 0) slot.setAttribute('data-ad-state', 'empty');
-          }, 4000);
-        };
-        s.onerror = function () { slot.setAttribute('data-ad-state', 'error'); };
-        slot.appendChild(s);
-      });
-
-      var slots = document.querySelectorAll('.ad-slot[data-ad-provider="adsterra"]');
-      var queue = Promise.resolve();
-      slots.forEach(function (slot) {
-        queue = queue.then(function () {
-          return new Promise(function (resolve) {
-            var key = slot.getAttribute('data-ad-key');
-            var width = Number(slot.getAttribute('data-ad-width'));
-            var height = Number(slot.getAttribute('data-ad-height'));
-            var customSrc = slot.getAttribute('data-ad-src');
-            var s = document.createElement('script');
-            window.atOptions = { key: key, format: 'iframe', height: height, width: width, params: {} };
-            s.async = false;
-            s.setAttribute('data-cfasync', 'false');
-            s.src = customSrc || '${SITE_CONFIG.adsterra.scriptHost}/' + encodeURIComponent(key) + '/invoke.js';
-            s.onload = function () {
-              slot.setAttribute('data-ad-state', 'loaded');
-              setTimeout(function () {
-                var c = slot.querySelector('.ad-content');
-                var hasAd = Boolean(c && c.querySelector('iframe, ins, img, a'));
-                if (!hasAd) slot.setAttribute('data-ad-state', 'empty');
-              }, 3500);
-              resolve();
-            };
-            s.onerror = function () {
-              slot.setAttribute('data-ad-state', 'error');
-              resolve();
-            };
-            slot.querySelector('.ad-content').appendChild(s);
-          });
+      setTimeout(function () {
+        document.querySelectorAll('.ad-slot[data-ad-provider="adsterra-inline"]').forEach(function (slot) {
+          var c = slot.querySelector('.ad-content');
+          var hasAd = Boolean(c && c.querySelector('iframe, ins, img, a'));
+          if (!hasAd) slot.setAttribute('data-ad-state', 'empty');
         });
-      });
+        document.querySelectorAll('.ad-slot[data-ad-provider="adsterra-native"]').forEach(function (slot) {
+          var key = slot.getAttribute('data-ad-key');
+          var c = document.getElementById('container-' + key);
+          if (!c || c.children.length === 0) slot.setAttribute('data-ad-state', 'empty');
+        });
+      }, 4500);
     })();
   </script>`;
 
 const renderAdSlot = (placement, label, { key, width, height, src = '' }) => `
-  <div class="ad-slot ad-slot-${placement}" data-ad-slot="${placement}" data-ad-provider="adsterra" data-ad-key="${key}" data-ad-width="${width}" data-ad-height="${height}"${src ? ` data-ad-src="${esc(src)}"` : ''} aria-label="${esc(label)}">
+  <div class="ad-slot ad-slot-${placement}" data-ad-slot="${placement}" data-ad-provider="adsterra-inline" data-ad-key="${key}" aria-label="${esc(label)}">
     <span class="ad-label">Advertisement</span>
-    <div class="ad-content" aria-label="${esc(label)}"></div>
+    <div class="ad-content" aria-label="${esc(label)}">
+      <script>
+        atOptions = { 'key': '${esc(key)}', 'format': 'iframe', 'height': ${Number(height)}, 'width': ${Number(width)}, 'params': {} };
+      </script>
+      <script data-cfasync="false" src="${esc(src || `${SITE_CONFIG.adsterra.scriptHost}/${key}/invoke.js`)}"></script>
+    </div>
   </div>`;
 
 const renderNativeAdSlot = (placement, label, { key, src }) => `
-  <div class="ad-slot ad-slot-native ad-slot-${placement}" data-ad-slot="${placement}" data-ad-provider="adsterra-native" data-ad-key="${esc(key)}" data-ad-src="${esc(src)}" aria-label="${esc(label)}">
+  <div class="ad-slot ad-slot-native ad-slot-${placement}" data-ad-slot="${placement}" data-ad-provider="adsterra-native" data-ad-key="${esc(key)}" aria-label="${esc(label)}">
     <span class="ad-label">Advertisement</span>
-    <div class="ad-content" style="width:100%;display:block;"><div id="container-${esc(key)}"></div></div>
+    <div class="ad-content" style="width:100%;display:block;">
+      <script async fetchpriority="high" data-cfasync="false" src="${esc(src)}"></script>
+      <div id="container-${esc(key)}"></div>
+    </div>
   </div>`;
 
 const renderHeader = () => `
