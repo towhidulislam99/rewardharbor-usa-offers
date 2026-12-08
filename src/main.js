@@ -1,6 +1,7 @@
 import './styles.css';
 import { track } from './analytics.js';
 import { setupRetention } from './retention.js';
+import { SITE_CONFIG } from './config/site.js';
 import {
   carouselImages,
   allOffers,
@@ -263,8 +264,8 @@ app.innerHTML = `
         <div class="spotlight-viewport" id="spotlight-viewport"><div class="spotlight-track" id="spotlight-track"></div></div>
       </section>
 
-      ${adSlot('top-banner', 'Adsterra top banner · 728×90', '3f03bff4ac94425c640bbf122d14569f', 728, 90)}
-      ${adSlot('mobile-banner', 'Adsterra mobile banner · 320×50', '1318207e3a5c7c76ba757c8766d063c1', 320, 50, 'https://bicea.org/22/1318207e3a5c7c76ba757c8766d063c1')}
+      ${adSlot('top-banner', 'Adsterra top banner · 728×90', SITE_CONFIG.adsterra.topBanner.key, 728, 90, SITE_CONFIG.adsterra.topBanner.src)}
+      ${adSlot('mobile-banner', 'Adsterra mobile banner · 320×50', SITE_CONFIG.adsterra.mobileBanner.key, 320, 50, SITE_CONFIG.adsterra.mobileBanner.src)}
 
       <section class="section-block popular-section" id="popular" aria-labelledby="popular-title">
         <div class="section-heading"><div><div class="eyebrow muted"><span class="eyebrow-icon">✦</span> Curated for a quicker browse</div><h2 id="popular-title">Popular offers</h2></div><span class="section-count">${popularOffers.length} featured</span></div>
@@ -282,7 +283,7 @@ app.innerHTML = `
         <div class="section-heading"><div><div class="eyebrow muted"><span class="eyebrow-icon">✦</span> Full offer directory</div><h2 id="offers-title">Browse all offers</h2></div><span class="section-count" id="all-count">0 offers</span></div>
         <div class="directory-controls"><label class="search-box"><span aria-hidden="true">⌕</span><input id="offer-search" type="search" placeholder="Search offers" aria-label="Search offers" /></label><label class="select-box"><span>Category</span><select id="category-filter" aria-label="Filter by category"></select></label><label class="select-box"><span>Sort</span><select id="sort-filter" aria-label="Sort offers"><option value="popular">Featured order</option><option value="az">A–Z</option><option value="value">Reward value</option></select></label></div>
         <div class="offer-grid all-grid" id="all-grid"></div>
-        <div class="all-ad-wrap">${adSlot('directory-banner', 'Adsterra directory banner · 300×250', '2c9d676def04f1732337ae2be983cb8a', 300, 250, 'https://bicea.org/22/2c9d676def04f1732337ae2be983cb8a')}</div>
+        <div class="all-ad-wrap">${adSlot('directory-banner', 'Adsterra directory banner · 300×250', SITE_CONFIG.adsterra.rectBanner.key, 300, 250, SITE_CONFIG.adsterra.rectBanner.src)}</div>
       </section>
 
       <section class="how-section" id="how-it-works" aria-labelledby="how-title">
@@ -311,7 +312,7 @@ app.innerHTML = `
         </div>
       </section>
 
-      ${adSlotNative('native-home', 'Adsterra native banner', '4a91e122ef62260171c61d8f77ceb785', 'https://bicea.org/21/4a91e122ef62260171c61d8f77ceb785')}
+      ${adSlotNative('native-home', 'Adsterra native banner', SITE_CONFIG.adsterra.nativeBanner.key, SITE_CONFIG.adsterra.nativeBanner.src)}
 
       <section class="faq-section section-block" id="faq" aria-labelledby="faq-title"><div class="section-heading"><div><div class="eyebrow muted"><span class="eyebrow-icon">✦</span> Good to know</div><h2 id="faq-title">Frequently asked questions</h2></div></div><div class="faq-list"><details open><summary>Is RewardHarbor the advertiser or gift card issuer?</summary><p>No. RewardHarbor is an independent directory. Selecting an offer takes you to a third-party advertiser, and that advertiser’s terms control participation and any reward.</p></details><details><summary>Do all offers have the same requirements?</summary><p>No. Requirements, eligibility, availability and reward details vary by offer. Review the destination page carefully before taking action.</p></details><details><summary>Why do I see an advertisement on the page?</summary><p>RewardHarbor may display clearly labeled advertising to support the directory. Ads are separate from offer cards and are not endorsements of any specific offer.</p></details><details><summary>Are the offers available in every state?</summary><p>Not necessarily. Offer eligibility can vary by state, age and other advertiser rules. Check the offer page for the current requirements.</p></details></div></section>
 
@@ -489,7 +490,7 @@ const renderPopular = () => {
   if (popularCategory === 'all' && list.length > 16) {
     const firstBatch = list.slice(0, 16).map(offerCard).join('');
     const secondBatch = list.slice(16).map(offerCard).join('');
-    popularGrid.innerHTML = `${firstBatch}<div class="grid-ad-slot">${adSlot('top-banner', 'Adsterra mid-grid banner · 728×90', '3f03bff4ac94425c640bbf122d14569f', 728, 90)}${adSlot('mobile-banner', 'Adsterra mobile banner · 320×50', '1318207e3a5c7c76ba757c8766d063c1', 320, 50, 'https://bicea.org/22/1318207e3a5c7c76ba757c8766d063c1')}</div>${secondBatch}`;
+    popularGrid.innerHTML = `${firstBatch}<div class="grid-ad-slot">${adSlot('top-banner', 'Adsterra mid-grid banner · 728×90', SITE_CONFIG.adsterra.topBanner.key, 728, 90, SITE_CONFIG.adsterra.topBanner.src)}${adSlot('mobile-banner', 'Adsterra mobile banner · 320×50', SITE_CONFIG.adsterra.mobileBanner.key, 320, 50, SITE_CONFIG.adsterra.mobileBanner.src)}</div>${secondBatch}`;
   } else {
     popularGrid.innerHTML = renderCards(list, 'No popular offers in this category yet.');
   }
