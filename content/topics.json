@@ -1,5 +1,31 @@
 [
   {
+    "keyword": "You might be the next to get a $100 PayPal Gift Card USA Offer: How It Works, Eligibility & Review (2026)",
+    "focusKeyword": "You might be the next to get a $100 PayPal Gift Card",
+    "category": "cash",
+    "primaryOfferId": 90002,
+    "featuredOfferIds": [
+      90002
+    ],
+    "source": "adbluemedia-feed",
+    "status": "published",
+    "publishedAt": "2026-12-08",
+    "slug": "100-paypal-gift-card-review"
+  },
+  {
+    "keyword": "Fill out quick survey and get a chance to win $1000 Gift voucher for Walmart! USA Offer: How It Works, Eligibility & Review (2026)",
+    "focusKeyword": "Fill out quick survey and get a chance to win $1000 Gift voucher for Walmart!",
+    "category": "surveys",
+    "primaryOfferId": 90001,
+    "featuredOfferIds": [
+      90001
+    ],
+    "source": "adbluemedia-feed",
+    "status": "published",
+    "publishedAt": "2026-12-08",
+    "slug": "win-walmart-gift-voucher-survey"
+  },
+  {
     "keyword": "Walmart $1,000 Gift Card Reward Program USA: How It Works",
     "category": "gift-cards",
     "featuredOfferIds": [
@@ -59,7 +85,9 @@
       77,
       99
     ],
-    "status": "pending"
+    "status": "published",
+    "publishedAt": "2026-12-08",
+    "slug": "free-sample-mystery-boxes-usa-2026"
   },
   {
     "keyword": "PayPal $100 & Cash App $650 Reward Offers: Honest USA Breakdown",
@@ -70,7 +98,9 @@
       32,
       25
     ],
-    "status": "pending"
+    "status": "published",
+    "publishedAt": "2026-12-08",
+    "slug": "paypal-cash-app-reward-offers-breakdown"
   },
   {
     "keyword": "Gas Card $1,000 Offers in the USA: How Fuel Reward Programs Work",
@@ -81,7 +111,9 @@
       16,
       60
     ],
-    "status": "pending"
+    "status": "published",
+    "publishedAt": "2026-12-08",
+    "slug": "gas-card-1000-offers-usa"
   },
   {
     "keyword": "Chick-fil-A $100 to $750 Reward Promotions: USA Eligibility Guide",
@@ -735,6 +767,19 @@
     "featuredOfferIds": [
       58,
       77
+    ],
+    "source": "usa-trends-rss",
+    "status": "pending"
+  },
+  {
+    "keyword": "Best credit cards for Amazon holiday shopping: Earn more on every gift: USA Guide & Eligible Alternatives (2026)",
+    "focusKeyword": "Best credit cards for Amazon holiday shopping: Earn mor",
+    "category": "shopping",
+    "featuredOfferIds": [
+      35,
+      36,
+      37,
+      84
     ],
     "source": "usa-trends-rss",
     "status": "pending"
