@@ -557,7 +557,7 @@ const main = () => {
                     st.style.color = '#475569';
                     st.textContent = 'Subscribing...';
                     try {
-                      var res = await fetch('/.netlify/functions/subscribe', {
+                      var res = await fetch('/api/subscribe', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ email: fd.get('email'), consent: true, source: 'blog_article' })
