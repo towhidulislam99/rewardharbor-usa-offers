@@ -64,7 +64,7 @@ const main = async () => {
   for (const feed of RSS_FEEDS) {
     try {
       const res = await fetch(feed.url, {
-        headers: { 'User-Agent': 'RewardHarborTrendBot/1.0 (+https://rewardharbor-usa-offers.netlify.app)' },
+        headers: { 'User-Agent': 'RewardHarborTrendBot/1.0 (+https://rewardharbor-usa-offers.pages.dev)' },
       });
       if (!res.ok) {
         console.warn(`Feed skipped (${res.status}): ${feed.name}`);

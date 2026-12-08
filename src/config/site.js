@@ -2,7 +2,7 @@ export const SITE_CONFIG = {
   name: 'RewardHarbor',
   tagline: 'USA Gift Card & Reward Offers',
   // Change this single URL when moving from Netlify to a custom domain
-  url: 'https://rewardharbor-usa-offers.netlify.app',
+  url: 'https://rewardharbor-usa-offers.pages.dev',
   locale: 'en-US',
   ogLocale: 'en_US',
   themeColor: '#0b1533',
