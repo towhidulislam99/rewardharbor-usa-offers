@@ -133,22 +133,60 @@ const sanitizeCardTitle = (raw) => {
   return `${s.slice(0, 40).trim()}…`;
 };
 
+const customFallbackByCategory = {
+  food: [
+    '/assets/offer-images/$250 McDonald Rewards.webp',
+    '/assets/offer-images/Grocery_rewards_campaign_promoti_2K_20261007134842-ezgif.com-png-to-webp-converter.webp',
+  ],
+  cash: [
+    '/assets/banner-images/Cash App $850.webp',
+    '/assets/offer-images/$1000 Cash Deposit.webp',
+  ],
+  surveys: [
+    '/assets/offer-images/Consumer_using_smartphone_for_su_2K_20261007140129-ezgif.com-png-to-webp-converter.webp',
+    '/assets/offer-images/Adult_using_smartphone_for_rewards_2K_20261007142510-ezgif.com-png-to-webp-converter.webp',
+  ],
+  'gift-cards': [
+    '/assets/banner-images/Amazon $1,000 Gift Card.webp',
+    '/assets/banner-images/Walmart Rewards $1,000.webp',
+    '/assets/banner-images/Visa Gift Card $1,000.webp',
+  ],
+  promotional: [
+    '/assets/offer-images/People_celebrating_sweepstakes_c_2K_20261007135247-ezgif.com-png-to-webp-converter.webp',
+    '/assets/offer-images/Consumer_checking_rewards_eligib_2K_20261007143022-ezgif.com-png-to-webp-converter.webp',
+  ],
+};
+
+const usedCustomImages = new Set();
 const customOffers = (Array.isArray(customOffersData) ? customOffersData : [])
-  .map((c, idx) => ({
-    ...offer(
-      c.id || 90000 + idx,
-      sanitizeCardTitle(c.title),
-      c.url,
-      c.category || 'gift-cards',
-      c.amount || 'Explore offer',
-      c.theme || 'gold',
-      c.region || 'US',
-      c.imageUrl || c.image || null
-    ),
-    payout: Number(c.payout || 0),
-    addedAt: c.addedAt || '',
-    featured: c.featured !== false,
-  }))
+  .map((c, idx) => {
+    const rawTitle = String(c.title || '');
+    const fixedCategory = /meal|food|dining|restaurant|grocery/i.test(rawTitle) && (!c.category || c.category === 'promotional' || c.category === 'surveys')
+      ? 'food'
+      : (c.category || 'gift-cards');
+    const fixedTheme = fixedCategory === 'food' ? 'coral' : (c.theme || 'gold');
+    let img = c.imageUrl || c.image || null;
+    if (!img || usedCustomImages.has(img)) {
+      const pool = customFallbackByCategory[fixedCategory] || customFallbackByCategory.promotional;
+      img = pool.find((p) => !usedCustomImages.has(p)) || pool[idx % pool.length];
+    }
+    if (img) usedCustomImages.add(img);
+    return {
+      ...offer(
+        c.id || 90000 + idx,
+        sanitizeCardTitle(rawTitle),
+        c.url,
+        fixedCategory,
+        c.amount || 'Explore offer',
+        fixedTheme,
+        c.region || 'US',
+        img
+      ),
+      payout: Number(c.payout || 0),
+      addedAt: c.addedAt || '',
+      featured: c.featured !== false,
+    };
+  })
   .sort((a, b) => {
     const dateCmp = String(b.addedAt).localeCompare(String(a.addedAt));
     return dateCmp !== 0 ? dateCmp : b.payout - a.payout;
