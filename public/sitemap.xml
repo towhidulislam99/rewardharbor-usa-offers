@@ -2,54 +2,72 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://rewardharbor-usa-offers.pages.dev/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://rewardharbor-usa-offers.pages.dev/blog/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://rewardharbor-usa-offers.pages.dev/about/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://rewardharbor-usa-offers.pages.dev/editorial-policy/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://rewardharbor-usa-offers.pages.dev/contact/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://rewardharbor-usa-offers.pages.dev/sitemap.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://rewardharbor-usa-offers.pages.dev/blog/amazon-product-reviewer-bonus-750/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rewardharbor-usa-offers.pages.dev/blog/shein-gift-card-offers-usa/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rewardharbor-usa-offers.pages.dev/blog/chick-fil-a-reward-promotions-usa-guide/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rewardharbor-usa-offers.pages.dev/blog/free-meal-answers-away/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rewardharbor-usa-offers.pages.dev/blog/amazon-favorites-survey-reward/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://rewardharbor-usa-offers.pages.dev/blog/win-walmart-gift-voucher-survey/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://rewardharbor-usa-offers.pages.dev/blog/paypal-cash-app-reward-offers-breakdown/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://rewardharbor-usa-offers.pages.dev/blog/gas-card-1000-offers-usa/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -61,14 +79,20 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rewardharbor-usa-offers.pages.dev/blog/100-paypal-gift-card-review/</loc>
+    <loc>https://rewardharbor-usa-offers.pages.dev/blog/gas-card-1000-offers-usa/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rewardharbor-usa-offers.pages.dev/blog/unclaimed-money-search-free-usa-guide/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://rewardharbor-usa-offers.pages.dev/blog/paypal-cash-app-reward-offers-breakdown/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rewardharbor-usa-offers.pages.dev/blog/100-paypal-gift-card-review/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -79,14 +103,8 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rewardharbor-usa-offers.pages.dev/blog/walmart-1000-gift-card-reward-program-usa/</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://rewardharbor-usa-offers.pages.dev/blog/visa-1000-gift-card-promotions-usa/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://rewardharbor-usa-offers.pages.dev/blog/unclaimed-money-search-free-usa-guide/</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -109,44 +127,56 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://rewardharbor-usa-offers.pages.dev/blog/visa-1000-gift-card-promotions-usa/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rewardharbor-usa-offers.pages.dev/blog/walmart-1000-gift-card-reward-program-usa/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://rewardharbor-usa-offers.pages.dev/offers/gift-cards/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://rewardharbor-usa-offers.pages.dev/offers/cash/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://rewardharbor-usa-offers.pages.dev/offers/surveys/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://rewardharbor-usa-offers.pages.dev/offers/food/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://rewardharbor-usa-offers.pages.dev/offers/shopping/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://rewardharbor-usa-offers.pages.dev/offers/samples/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://rewardharbor-usa-offers.pages.dev/offers/promotional/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
