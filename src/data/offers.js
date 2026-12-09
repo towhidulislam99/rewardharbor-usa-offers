@@ -125,11 +125,19 @@ const offer = (id, title, url, category, amount, theme, region = 'US', imageUrl 
 
 export const smartLinkUrl = 'https://app.trcefy.com/sl?id=6a2050db46d3cf0d62f32aa4&pid=2&sub2=u809907&sub6=s2smartLink&sub5=s1SUBID1HERE';
 
+const sanitizeCardTitle = (raw) => {
+  const s = String(raw || '').trim();
+  if (s.length <= 44) return s;
+  const firstClause = s.split(/[?!.–—-]/)[0].trim();
+  if (firstClause.length >= 12 && firstClause.length <= 44) return firstClause;
+  return `${s.slice(0, 40).trim()}…`;
+};
+
 const customOffers = (Array.isArray(customOffersData) ? customOffersData : [])
   .map((c, idx) => ({
     ...offer(
       c.id || 90000 + idx,
-      c.title,
+      sanitizeCardTitle(c.title),
       c.url,
       c.category || 'gift-cards',
       c.amount || 'Explore offer',
