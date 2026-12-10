@@ -1,6 +1,34 @@
 // Auto-generated from content/custom-offers.json by scripts/sync-offers.mjs
 export default [
   {
+    "id": 90005,
+    "source": "adbluemedia",
+    "title": "Answer questions and get a chance to wi...",
+    "url": "https://mod.hoprly.com/a?p=o0J6p3kjpjDvzeI&o=f0J7dOXsoHK1EHJ&s1=rewardharbor&s2=organic&s7=null&s8=null&s9=dd74c054a8ae",
+    "imageUrl": "/assets/banner-images/Cash App $850.webp",
+    "category": "cash",
+    "amount": "Explore offer",
+    "theme": "emerald",
+    "region": "US",
+    "featured": true,
+    "payout": 2.4,
+    "addedAt": "2026-12-10"
+  },
+  {
+    "id": 90006,
+    "source": "adbluemedia",
+    "title": "Complete 1 deal to be rewarded",
+    "url": "https://mod.hoprly.com/a?p=o0J6p3kjpjDvzeI&o=f0J8O9NvcTK1nc1&s1=rewardharbor&s2=organic&s7=null&s8=null&s9=dd74c054a8ae",
+    "imageUrl": "/assets/offer-images/People_celebrating_sweepstakes_c_2K_20261007135247-ezgif.com-png-to-webp-converter.webp",
+    "category": "promotional",
+    "amount": "Explore offer",
+    "theme": "blue",
+    "region": "US",
+    "featured": true,
+    "payout": 4.8,
+    "addedAt": "2026-12-10"
+  },
+  {
     "id": 90003,
     "source": "adbluemedia",
     "title": "Your free meal is a few answers away!",

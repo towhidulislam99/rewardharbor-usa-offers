@@ -1,5 +1,31 @@
 [
   {
+    "keyword": "Complete 1 deal to be rewarded USA Offer: How It Works, Eligibility & Review (2026)",
+    "focusKeyword": "Complete 1 deal to be rewarded",
+    "category": "promotional",
+    "primaryOfferId": 90006,
+    "featuredOfferIds": [
+      90006
+    ],
+    "source": "adbluemedia-feed",
+    "status": "published",
+    "publishedAt": "2026-12-10",
+    "slug": "complete-1-deal-to-be-rewarded"
+  },
+  {
+    "keyword": "Answer questions and get a chance to wi... USA Offer: How It Works, Eligibility & Review (2026)",
+    "focusKeyword": "Answer questions and get a chance to wi...",
+    "category": "cash",
+    "primaryOfferId": 90005,
+    "featuredOfferIds": [
+      90005
+    ],
+    "source": "adbluemedia-feed",
+    "status": "published",
+    "publishedAt": "2026-12-10",
+    "slug": "answer-questions-win-usa"
+  },
+  {
     "keyword": "$1,000 for your Amazon favorites? See here if you have a chance! - Fill in your personal (valid) information, complete short survey and get rewarded USA Offer: How It Works, Eligibility & Review (2026)",
     "focusKeyword": "$1,000 for your Amazon favorites? See here if you have a chance! - Fill in your personal (valid) information, complete short survey and get rewarded",
     "category": "surveys",
@@ -189,7 +215,9 @@
       85,
       82
     ],
-    "status": "pending"
+    "status": "published",
+    "publishedAt": "2026-12-10",
+    "slug": "costco-aldi-grocery-gift-card-offers"
   },
   {
     "keyword": "Nike $100 & $1,000 Rewards: How Sneaker Gift Card Offers Work",
@@ -200,7 +228,9 @@
       13974,
       35
     ],
-    "status": "pending"
+    "status": "published",
+    "publishedAt": "2026-12-10",
+    "slug": "nike-rewards-gift-card-offers-guide"
   },
   {
     "keyword": "Surveys2Cash vs Top Survey Spot: Which USA Survey Site Fits You?",
@@ -211,7 +241,9 @@
       73,
       23329
     ],
-    "status": "pending"
+    "status": "published",
+    "publishedAt": "2026-12-10",
+    "slug": "surveys2cash-vs-top-survey-spot"
   },
   {
     "keyword": "Starbucks $250 & KFC $1,000 Food Reward Offers Explained",
