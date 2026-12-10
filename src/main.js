@@ -161,7 +161,7 @@ const adSlotNative = (placement, label, key, src) => `
 
 const offerCard = (item) => {
   const meta = categoryMeta[item.category] || categoryMeta.promotional;
-  const regionText = item.region === 'US' ? 'USA offer' : item.region;
+  const regionText = item.region === 'US' ? 'USA offer' : `${item.region} offer`;
   const variant = getOfferCtaVariant(item.category);
   const label = ctaVariants[variant] || ctaLabel;
   const microcopy = ctaMicrocopy[variant] || ctaMicrocopyText;
@@ -183,7 +183,7 @@ const filterOffers = (source) => source.filter((item) => {
   const matchesCategory = state.category === 'all' || item.category === state.category;
   const search = state.query.trim().toLowerCase();
   const matchesQuery = !search || `${item.title} ${item.category} ${item.amount}`.toLowerCase().includes(search);
-  return matchesCategory && matchesQuery && item.region !== 'UK';
+  return matchesCategory && matchesQuery && (item.isLiveGeo || item.region !== 'UK');
 });
 
 const sortedOffers = (source) => {
@@ -268,8 +268,8 @@ app.innerHTML = `
       ${adSlot('mobile-banner', 'Adsterra mobile banner · 320×50', SITE_CONFIG.adsterra.mobileBanner.key, 320, 50, SITE_CONFIG.adsterra.mobileBanner.src)}
 
       <section class="section-block popular-section" id="popular" aria-labelledby="popular-title">
-        <div class="section-heading"><div><div class="eyebrow muted"><span class="eyebrow-icon">✦</span> Curated for a quicker browse</div><h2 id="popular-title">Popular offers</h2></div><span class="section-count">${popularOffers.length} featured</span></div>
-        <p class="section-intro">Start with verified USA opportunities. Filter by category or review each advertiser’s terms before continuing.</p>
+        <div class="section-heading"><div><div class="eyebrow muted"><span class="eyebrow-icon">✦</span> Curated for a quicker browse</div><h2 id="popular-title">Popular offers</h2></div><span class="section-count" id="popular-count">${popularOffers.length} featured</span></div>
+        <p class="section-intro" id="popular-intro">Start with verified USA opportunities. Filter by category or review each advertiser’s terms before continuing.</p>
         <div class="cat-pill-row" id="popular-category-pills" aria-label="Filter popular offers by category">
           ${Object.entries(categoryLabels)
             .map(([val, lbl]) => `<button type="button" class="cat-pill${val === 'all' ? ' active' : ''}" data-popular-cat="${esc(val)}">${esc(lbl)}</button>`)
@@ -482,11 +482,25 @@ const maybeTriggerDelayedOfferPrompt = () => {
   openIntentSurface(scrollSheet, 'time_prompt_view');
 };
 
+let liveGeoOffers = [];
+const mergeGeoOffers = (baseList) => {
+  if (!liveGeoOffers.length) return baseList;
+  const seenUrls = new Set(liveGeoOffers.map((o) => String(o.url || '').toLowerCase()));
+  const seenTitles = new Set(liveGeoOffers.map((o) => String(o.title || '').toLowerCase()));
+  const rest = baseList.filter(
+    (o) => !seenUrls.has(String(o.url || '').toLowerCase()) && !seenTitles.has(String(o.title || '').toLowerCase())
+  );
+  return [...liveGeoOffers, ...rest];
+};
+
 let popularCategory = 'all';
 const renderPopular = () => {
+  const merged = mergeGeoOffers(popularOffers);
+  const popularCount = document.querySelector('#popular-count');
+  if (popularCount) popularCount.textContent = `${merged.length} featured`;
   const list = popularCategory === 'all'
-    ? popularOffers
-    : popularOffers.filter((item) => item.category === popularCategory);
+    ? merged
+    : merged.filter((item) => item.category === popularCategory);
   if (popularCategory === 'all' && list.length > 16) {
     const firstBatch = list.slice(0, 16).map(offerCard).join('');
     const secondBatch = list.slice(16).map(offerCard).join('');
@@ -507,9 +521,28 @@ document.querySelector('#popular-category-pills')?.addEventListener('click', (ev
   renderPopular();
 });
 const renderAll = () => {
-  const filtered = sortedOffers(filterOffers(allOffers));
+  const filtered = sortedOffers(filterOffers(mergeGeoOffers(allOffers)));
   allGrid.innerHTML = renderCards(filtered, 'Try another search or category.');
   allCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'offer' : 'offers'}`;
+};
+
+const hydrateGeoOffers = async () => {
+  try {
+    const res = await fetch('/api/offers', { headers: { Accept: 'application/json' } });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data?.ok || !Array.isArray(data.offers) || !data.offers.length) return;
+    liveGeoOffers = data.offers;
+    const intro = document.querySelector('#popular-intro');
+    if (intro && data.country && data.country !== 'US') {
+      intro.textContent = `Showing live verified offers available for ${data.country}, alongside curated opportunities.`;
+    }
+    renderPopular();
+    renderAll();
+    track('geo_offers_loaded', { country: data.country, count: data.offers.length });
+  } catch {
+    /* keep static fallback offers */
+  }
 };
 const renderCarousel = () => {
   spotlightTrack.innerHTML = carouselOffers.map((item) => {
@@ -543,6 +576,7 @@ Object.entries(categoryLabels).forEach(([value, label]) => {
 renderPopular();
 renderAll();
 renderCarousel();
+hydrateGeoOffers();
 loadAdSlots(document.querySelector('main'));
 track('cta_experiment_assignment', { cta_variant: ctaVariant });
 
