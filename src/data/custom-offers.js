@@ -1,6 +1,34 @@
 // Auto-generated from content/custom-offers.json by scripts/sync-offers.mjs
 export default [
   {
+    "id": 90007,
+    "source": "adbluemedia",
+    "title": "Ready to Dress for less with Ross? Fini...",
+    "url": "https://mod.hoprly.com/a?p=o0J6p3kjpjDvzeI&o=f0J6oYK9p2Vm9uQ&s1=rewardharbor&s2=organic&s7=null&s8=null&s9=022f45949701",
+    "imageUrl": "/assets/offer-images/Consumer_using_smartphone_for_su_2K_20261007140129-ezgif.com-png-to-webp-converter.webp",
+    "category": "surveys",
+    "amount": "Explore offer",
+    "theme": "violet",
+    "region": "US",
+    "featured": true,
+    "payout": 2.8,
+    "addedAt": "2026-12-11"
+  },
+  {
+    "id": 90008,
+    "source": "adbluemedia",
+    "title": "Fill out a short survey to get a chance...",
+    "url": "https://mod.hoprly.com/a?p=o0J6p3kjpjDvzeI&o=f0J8R1ZtBsLMJDU&s1=rewardharbor&s2=organic&s7=null&s8=null&s9=022f45949701",
+    "imageUrl": "/assets/offer-images/Firefly_gpt-image_CreateapremiummodernpromotionaladvertisementforaU.S.-focusedsurveyandrewa173162-ezgif.com-png-to-webp-converter.webp",
+    "category": "surveys",
+    "amount": "Explore offer",
+    "theme": "violet",
+    "region": "US",
+    "featured": true,
+    "payout": 1.92,
+    "addedAt": "2026-12-11"
+  },
+  {
     "id": 90005,
     "source": "adbluemedia",
     "title": "Answer questions and get a chance to wi...",

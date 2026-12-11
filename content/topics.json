@@ -1,5 +1,31 @@
 [
   {
+    "keyword": "Fill out a short survey to get a chance... USA Offer: How It Works, Eligibility & Review (2026)",
+    "focusKeyword": "Fill out a short survey to get a chance...",
+    "category": "surveys",
+    "primaryOfferId": 90008,
+    "featuredOfferIds": [
+      90008
+    ],
+    "source": "adbluemedia-feed",
+    "status": "published",
+    "publishedAt": "2026-12-11",
+    "slug": "fill-out-a-short-survey-to-get-a-chance"
+  },
+  {
+    "keyword": "Ready to Dress for less with Ross? Fini... USA Offer: How It Works, Eligibility & Review (2026)",
+    "focusKeyword": "Ready to Dress for less with Ross? Fini...",
+    "category": "surveys",
+    "primaryOfferId": 90007,
+    "featuredOfferIds": [
+      90007
+    ],
+    "source": "adbluemedia-feed",
+    "status": "published",
+    "publishedAt": "2026-12-11",
+    "slug": "dress-for-less-ross-offer"
+  },
+  {
     "keyword": "Complete 1 deal to be rewarded USA Offer: How It Works, Eligibility & Review (2026)",
     "focusKeyword": "Complete 1 deal to be rewarded",
     "category": "promotional",
@@ -254,7 +280,9 @@
       89,
       92
     ],
-    "status": "pending"
+    "status": "published",
+    "publishedAt": "2026-12-11",
+    "slug": "starbucks-kfc-food-reward-offers-explained"
   },
   {
     "keyword": "Google Play, Xbox & eBay Gift Card Offers for US Residents",
@@ -265,7 +293,9 @@
       24802,
       24803
     ],
-    "status": "pending"
+    "status": "published",
+    "publishedAt": "2026-12-11",
+    "slug": "us-gift-card-offers"
   },
   {
     "keyword": "American Prizes — Amazon $1,000 USA Offer: How It Works, Eligibility & Review (2026)",
@@ -279,7 +309,9 @@
       34
     ],
     "source": "auto-offer",
-    "status": "pending"
+    "status": "published",
+    "publishedAt": "2026-12-11",
+    "slug": "american-prizes-amazon-1000"
   },
   {
     "keyword": "Cash App $850 USA Offer: How It Works, Eligibility & Review (2026)",
