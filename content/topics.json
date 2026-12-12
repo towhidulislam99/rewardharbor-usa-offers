@@ -1,5 +1,18 @@
 [
   {
+    "keyword": "Complete at least 1 deal for a chance t... USA Offer: How It Works, Eligibility & Review (2026)",
+    "focusKeyword": "Complete at least 1 deal for a chance t...",
+    "category": "shopping",
+    "primaryOfferId": 90009,
+    "featuredOfferIds": [
+      90009
+    ],
+    "source": "adbluemedia-feed",
+    "status": "published",
+    "publishedAt": "2026-12-12",
+    "slug": "complete-at-least-1-deal-review"
+  },
+  {
     "keyword": "Fill out a short survey to get a chance... USA Offer: How It Works, Eligibility & Review (2026)",
     "focusKeyword": "Fill out a short survey to get a chance...",
     "category": "surveys",
@@ -325,7 +338,9 @@
       21
     ],
     "source": "auto-offer",
-    "status": "pending"
+    "status": "published",
+    "publishedAt": "2026-12-12",
+    "slug": "cash-app-850"
   },
   {
     "keyword": "Amazon $1,000 Gift Card USA Offer: How It Works, Eligibility & Review (2026)",
@@ -339,7 +354,9 @@
       31
     ],
     "source": "auto-offer",
-    "status": "pending"
+    "status": "published",
+    "publishedAt": "2026-12-12",
+    "slug": "amazon-1000-gift-card-usa-review"
   },
   {
     "keyword": "Cash App $750 Gift Card USA Offer: How It Works, Eligibility & Review (2026)",
@@ -353,7 +370,9 @@
       21
     ],
     "source": "auto-offer",
-    "status": "pending"
+    "status": "published",
+    "publishedAt": "2026-12-12",
+    "slug": "cash-app-750-gift-card"
   },
   {
     "keyword": "Food Lion Rewards $1,000 USA Offer: How It Works, Eligibility & Review (2026)",
@@ -367,7 +386,9 @@
       38
     ],
     "source": "auto-offer",
-    "status": "pending"
+    "status": "published",
+    "publishedAt": "2026-12-12",
+    "slug": "food-lion-rewards-1000"
   },
   {
     "keyword": "Family Dollar $500 USA Offer: How It Works, Eligibility & Review (2026)",
